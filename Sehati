@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOKO SEHATI — Homemade Happiness, Just Around Your Campus</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tailwind Custom Brand Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: {
+              50: '#FFFDF9',
+              100: '#FDF8F2',
+              200: '#FAF3E8',
+              300: '#F3E5D0',
+            },
+            forest: {
+              700: '#2D6A4F',
+              800: '#1B4332',
+              900: '#122E22',
+            },
+            sehati: {
+              400: '#FB923C',
+              500: '#F97316',
+              600: '#EA580C',
+              700: '#C2410C',
+            }
+          },
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -5px rgba(27, 67, 50, 0.08)',
+            'card': '0 4px 20px -2px rgba(27, 67, 50, 0.06)',
+            'orange': '0 10px 25px -5px rgba(249, 115, 22, 0.35)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom scrollbar & subtle utility transitions */
+    body {
+      background-color: #FDF8F2;
+      color: #1B4332;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-sehati-500 selection:text-white pb-20 md:pb-0">
+
+  <!-- ==================== TOP PROMO RIBBON ==================== -->
+  <div class="bg-forest-800 text-cream-100 text-xs sm:text-sm py-2.5 px-4 text-center font-medium tracking-wide">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+      <span class="inline-flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-sehati-500 animate-ping"></span>
+        <span><strong>FREE Campus Delivery</strong> for orders above <strong>Rp30.000</strong></span>
+      </span>
+      <span class="hidden sm:inline text-forest-700">|</span>
+      <button onclick="navigateTo('crew')" class="underline decoration-sehati-400 underline-offset-4 hover:text-sehati-400 transition font-semibold">
+        🎓 Sehati Student Crew HIRING NOW →
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== STICKY HEADER NAVIGATION ==================== -->
+  <header class="sticky top-0 z-40 bg-cream-100/90 backdrop-blur-md border-b border-cream-300/80 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo -->
+        <a href="#home" onclick="navigateTo('home')" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-forest-800 text-cream-100 flex items-center justify-center shadow-soft group-hover:bg-sehati-500 transition-colors">
+            <!-- Heart + Bowl SVG Icon -->
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-heading font-extrabold text-lg sm:text-xl tracking-tight text-forest-800">TOKO SEHATI</span>
+              <span class="hidden lg:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sehati-500/15 text-sehati-600">PresUniv</span>
+            </div>
+            <p class="text-[11px] text-forest-700/80 font-medium hidden sm:block">Good Food, Good People, Good Opportunities.</p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+          <button data-nav="home" onclick="navigateTo('home')" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-forest-800 hover:bg-cream-200 transition">Home</button>
+          <button data-nav="menu" onclick="navigateTo('menu')" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-forest-800 hover:bg-cream-200 transition">Menu & Order</button>
+          <button data-nav="crew" onclick="navigateTo('crew')" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-forest-800 hover:bg-cream-200 transition flex items-center gap-1.5">
+            <span>Sehati Student Crew</span>
+            <span class="w-2 h-2 rounded-full bg-sehati-500"></span>
+          </button>
+          <button data-nav="dashboard" onclick="navigateTo('dashboard')" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-forest-800 hover:bg-cream-200 transition">Crew Dashboard</button>
+          <button data-nav="about" onclick="navigateTo('about')" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-forest-800 hover:bg-cream-200 transition">About & Location</button>
+        </nav>
+
+        <!-- Right Actions: Cart & Mobile Drawer Toggle -->
+        <div class="flex items-center gap-2.5">
+          <button onclick="toggleCartDrawer(true)" class="relative inline-flex items-center gap-2 bg-forest-800 hover:bg-forest-700 text-cream-100 px-4 py-2.5 rounded-2xl text-sm font-semibold shadow-soft transition active:scale-95">
+            <svg class="w-5 h-5 text-sehati-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+            <span class="hidden sm:inline">Cart</span>
+            <span id="headerCartCount" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 text-xs font-bold rounded-full bg-sehati-500 text-white">0</span>
+          </button>
+
+          <!-- Mobile Hamburger Menu Button -->
+          <button onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-cream-200 text-forest-800 hover:bg-cream-300 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden bg-cream-50 border-b border-cream-300 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+      <button onclick="navigateTo('home'); toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-forest-800 hover:bg-cream-200">🏠 Home</button>
+      <button onclick="navigateTo('menu'); toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-forest-800 hover:bg-cream-200">🍛 Menu & Online Order</button>
+      <button onclick="navigateTo('crew'); toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-forest-800 hover:bg-cream-200">🎓 Sehati Student Crew (Jobs)</button>
+      <button onclick="navigateTo('dashboard'); toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-forest-800 hover:bg-cream-200">📊 Crew Dashboard</button>
+      <button onclick="navigateTo('about'); toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-forest-800 hover:bg-cream-200">📍 About & Location</button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main>
+
+    <!-- ==================== 1. HERO SECTION & WHY CHOOSE US ==================== -->
+    <section id="home" class="relative overflow-hidden pt-8 pb-16 sm:pt-12 sm:pb-24">
+      <!-- Decorative Background Blobs -->
+      <div class="absolute -top-24 -right-24 w-96 h-96 bg-sehati-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute top-40 -left-24 w-80 h-80 bg-forest-700/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left Column: Copy & CTAs -->
+          <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cream-200 border border-cream-300 text-forest-800 text-xs sm:text-sm font-semibold shadow-sm">
+              <span>📍 President University & Jababeka Area, Cikarang</span>
+            </div>
+
+            <h1 class="font-heading font-extrabold text-4xl sm:text-5xl lg:text-[54px] leading-[1.12] tracking-tight text-forest-800">
+              Homemade Happiness, <span class="text-sehati-500">Just Around Your Campus.</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-forest-700/90 leading-relaxed max-w-xl mx-auto lg:mx-0">
+              Delicious, affordable, and freshly prepared homemade Indonesian meals for President University students. <span class="font-semibold text-forest-800">Good Food, Good People, Good Opportunities.</span>
+            </p>
+
+            <!-- Two Primary CTAs -->
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+              <button onclick="navigateTo('menu')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-sehati-500 hover:bg-sehati-600 text-white font-heading font-bold px-7 py-4 rounded-2xl shadow-orange transition transform hover:-translate-y-0.5 active:scale-95">
+                <span>Order Food Now</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </button>
+              <button onclick="navigateTo('crew')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-forest-800 hover:bg-forest-700 text-cream-100 font-heading font-bold px-7 py-4 rounded-2xl shadow-soft transition transform hover:-translate-y-0.5 active:scale-95">
+                <span>Join Our Team</span>
+                <span class="text-xs px-2 py-0.5 rounded-full bg-sehati-500 text-white">Part-Time</span>
+              </button>
+            </div>
+
+            <!-- Quick Trust Metrics -->
+            <div class="grid grid-cols-3 gap-4 pt-4 border-t border-cream-300/80 max-w-lg mx-auto lg:mx-0">
+              <div>
+                <p class="font-heading font-extrabold text-xl sm:text-2xl text-forest-800">Rp10k–19k</p>
+                <p class="text-xs text-forest-700">Student Budget Friendly</p>
+              </div>
+              <div>
+                <p class="font-heading font-extrabold text-xl sm:text-2xl text-sehati-600">15–25 Min</p>
+                <p class="text-xs text-forest-700">Fast Campus Delivery</p>
+              </div>
+              <div>
+                <p class="font-heading font-extrabold text-xl sm:text-2xl text-forest-800">100% Crew</p>
+                <p class="text-xs text-forest-700">Run With PresUniv Students</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Rich Food Visual Showcase -->
+          <div class="lg:col-span-6 relative">
+            <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-cream-200 aspect-[4/3]">
+              <img
+                src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=1000&q=85"
+                onerror="this.src='https://placehold.co/800x600/1B4332/FDF8F2?text=Toko+Sehati+Homemade+Meals'"
+                alt="Toko Sehati Chicken Geprek & Homemade Rice Bowl"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-forest-900/75 via-transparent to-transparent"></div>
+              <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between text-white">
+                <div>
+                  <span class="inline-block px-3 py-1 rounded-full bg-sehati-500 text-xs font-bold mb-1.5">🔥 Student Favorite</span>
+                  <h3 class="font-heading font-bold text-xl sm:text-2xl">Chicken Geprek + Nasi</h3>
+                  <p class="text-xs sm:text-sm text-cream-200">Freshly smashed crispy chicken, homemade sambal bawang & warm rice</p>
+                </div>
+                <div class="bg-white/95 text-forest-800 px-3.5 py-2 rounded-2xl text-right shadow-lg shrink-0">
+                  <span class="text-[10px] uppercase font-bold text-forest-700 block">Only</span>
+                  <span class="font-heading font-extrabold text-base sm:text-lg text-sehati-600">Rp15.000</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Student Review Card -->
+            <div class="hidden sm:flex items-center gap-3 bg-white p-3.5 rounded-2xl shadow-soft border border-cream-300 absolute -top-5 -left-6 animate-float">
+              <div class="w-10 h-10 rounded-full bg-sehati-500/15 text-sehati-600 flex items-center justify-center font-heading font-bold">
+                ⭐
+              </div>
+              <div>
+                <p class="text-xs font-bold text-forest-800">"Lifesaver between lectures!"</p>
+                <p class="text-[11px] text-forest-700">Nadia • Business Admin '23</p>
+              </div>
+            </div>
+
+            <!-- Floating Student Crew Card -->
+            <div class="hidden sm:flex items-center gap-3 bg-forest-800 text-cream-100 p-3.5 rounded-2xl shadow-soft absolute -bottom-5 -right-4">
+              <div class="w-10 h-10 rounded-xl bg-sehati-500 text-white flex items-center justify-center font-bold">
+                🛵
+              </div>
+              <div>
+                <p class="text-xs font-bold">Delivered by Student Crew</p>
+                <p class="text-[11px] text-cream-200">Earn extra income between classes</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Promotional Banner Strip -->
+        <div class="mt-14 rounded-3xl bg-gradient-to-r from-forest-800 via-forest-700 to-forest-800 p-6 sm:p-8 text-cream-100 shadow-soft flex flex-col md:flex-row items-center justify-between gap-6 border border-forest-700">
+          <div class="flex items-center gap-4 text-center md:text-left">
+            <div class="w-14 h-14 rounded-2xl bg-sehati-500 text-white flex items-center justify-center text-2xl shrink-0 shadow-orange">
+              🎁
+            </div>
+            <div>
+              <span class="text-xs uppercase tracking-wider font-bold text-sehati-400">Campus Launch Promo</span>
+              <h3 class="font-heading font-bold text-lg sm:text-xl text-white">Order with Your Roommates & Get FREE Delivery!</h3>
+              <p class="text-xs sm:text-sm text-cream-200 mt-0.5">Automatic Rp0 delivery fee to PresUniv Gate, Student Housing & Jababeka Kosan for orders ≥ Rp30.000.</p>
+            </div>
+          </div>
+          <button onclick="navigateTo('menu')" class="shrink-0 bg-cream-100 hover:bg-white text-forest-800 font-heading font-bold text-sm px-6 py-3.5 rounded-2xl shadow transition">
+            Explore Menu →
+          </button>
+        </div>
+
+        <!-- WHY CHOOSE TOKO SEHATI (3-Card Feature Section) -->
+        <div class="mt-20">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-xs font-bold uppercase tracking-widest text-sehati-600">Why Choose Toko Sehati?</span>
+            <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-forest-800 mt-2">Built for Campus Life & Student Growth</h2>
+            <p class="text-sm sm:text-base text-forest-700 mt-3">More than a food stall—we connect comforting home-cooked Indonesian meals with real earning opportunities for President University students.</p>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+            <!-- Benefit 1 -->
+            <div class="bg-white rounded-3xl p-7 shadow-card border border-cream-300/70 hover:shadow-soft transition group">
+              <div class="w-14 h-14 rounded-2xl bg-forest-800/10 text-forest-800 group-hover:bg-forest-800 group-hover:text-white flex items-center justify-center text-2xl transition-colors mb-5">
+                🍲
+              </div>
+              <h3 class="font-heading font-bold text-xl text-forest-800 mb-2">Homemade Quality</h3>
+              <p class="text-sm text-forest-700 leading-relaxed">
+                Fresh and delicious home-cooked Indonesian meals prepared daily using quality ingredients, authentic spices, and clean kitchen standards—just like home.
+              </p>
+            </div>
+
+            <!-- Benefit 2 -->
+            <div class="bg-white rounded-3xl p-7 shadow-card border border-cream-300/70 hover:shadow-soft transition group">
+              <div class="w-14 h-14 rounded-2xl bg-sehati-500/15 text-sehati-600 group-hover:bg-sehati-500 group-hover:text-white flex items-center justify-center text-2xl transition-colors mb-5">
+                💸
+              </div>
+              <h3 class="font-heading font-bold text-xl text-forest-800 mb-2">Student-Friendly Prices</h3>
+              <p class="text-sm text-forest-700 leading-relaxed">
+                Generous rice bowls and hearty lauk starting from <strong>Rp10.000 to Rp19.000</strong>—crafted specifically to keep university students full without draining monthly allowances.
+              </p>
+            </div>
+
+            <!-- Benefit 3 -->
+            <div class="bg-white rounded-3xl p-7 shadow-card border border-cream-300/70 hover:shadow-soft transition group">
+              <div class="w-14 h-14 rounded-2xl bg-forest-800/10 text-forest-800 group-hover:bg-forest-800 group-hover:text-white flex items-center justify-center text-2xl transition-colors mb-5">
+                🚀
+              </div>
+              <h3 class="font-heading font-bold text-xl text-forest-800 mb-2">Student Opportunities</h3>
+              <p class="text-sm text-forest-700 leading-relaxed">
+                Earn flexible extra income while studying! Join our <strong>Sehati Student Crew</strong> as a campus Food Delivery Partner or Student Brand Ambassador between classes.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. FOOD MENU & INTERACTIVE ONLINE ORDERING ==================== -->
+    <section id="menu" class="py-16 sm:py-20 bg-cream-200/70 border-y border-cream-300">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-sehati-600">Freshly Cooked Daily</span>
+            <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-forest-800 mt-1">Menu & Campus Online Order</h2>
+            <p class="text-sm sm:text-base text-forest-700 mt-2 max-w-2xl">
+              Select your favorite homemade dishes, adjust portions, and send your order directly via WhatsApp. <span class="text-xs italic text-forest-700/80">(Sample student-friendly prices — easily editable)</span>
+            </p>
+          </div>
+
+          <!-- Search Box -->
+          <div class="relative w-full md:w-72">
+            <input
+              type="text"
+              id="menuSearchInput"
+              oninput="renderMenu()"
+              placeholder="Search Geprek, Katsu, Kangkung..."
+              class="w-full pl-10 pr-4 py-3 rounded-2xl bg-white border border-cream-300 text-sm text-forest-800 placeholder:text-forest-700/50 focus:outline-none focus:ring-2 focus:ring-sehati-500 shadow-sm"
+            />
+            <svg class="w-4 h-4 text-forest-700/60 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="categoryFilterBar" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-4 mb-6">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <!-- Layout: Menu Grid (Left 8 cols) + Embedded Order Summary & Checkout (Right 4 cols on Desktop) -->
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <!-- Menu Items Grid -->
+          <div class="lg:col-span-8">
+            <div id="menuGrid" class="grid sm:grid-cols-2 gap-5">
+              <!-- Populated dynamically by JS -->
+            </div>
+            <div id="emptyMenuState" class="hidden bg-white rounded-3xl p-10 text-center border border-cream-300">
+              <p class="text-3xl mb-2">🍽️</p>
+              <h3 class="font-heading font-bold text-lg text-forest-800">No dishes match your search</h3>
+              <p class="text-sm text-forest-700 mt-1">Try another keyword or reset the category filter.</p>
+              <button onclick="resetMenuFilter()" class="mt-4 px-5 py-2.5 rounded-xl bg-forest-800 text-white text-sm font-semibold">Show All Menu</button>
+            </div>
+          </div>
+
+          <!-- Embedded Live Shopping Cart & WhatsApp Checkout Panel -->
+          <div class="lg:col-span-4 lg:sticky lg:top-24">
+            <div class="bg-white rounded-3xl p-6 shadow-soft border border-cream-300">
+              <div class="flex items-center justify-between pb-4 border-b border-cream-200">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-9 h-9 rounded-xl bg-sehati-500/15 text-sehati-600 flex items-center justify-center font-bold">🛒</span>
+                  <div>
+                    <h3 class="font-heading font-bold text-lg text-forest-800">Your Order</h3>
+                    <p class="text-xs text-forest-700">Direct WhatsApp Checkout</p>
+                  </div>
+                </div>
+                <button onclick="clearCart()" class="text-xs font-semibold text-forest-700/70 hover:text-sehati-600 transition">Clear</button>
+              </div>
+
+              <!-- Cart Items List -->
+              <div id="embeddedCartList" class="py-4 max-h-64 overflow-y-auto space-y-3 divide-y divide-cream-200">
+                <!-- Populated dynamically -->
+              </div>
+
+              <!-- Price Breakdown -->
+              <div class="pt-4 border-t border-cream-200 space-y-2 text-sm">
+                <div class="flex justify-between text-forest-700">
+                  <span>Subtotal</span>
+                  <span id="summarySubtotal" class="font-semibold text-forest-800">Rp0</span>
+                </div>
+                <div class="flex justify-between text-forest-700">
+                  <span>Campus Delivery Fee</span>
+                  <span id="summaryDelivery" class="font-semibold text-forest-800">Rp0</span>
+                </div>
+                <p id="freeDeliveryHint" class="text-[11px] text-sehati-600 font-medium bg-sehati-500/10 px-3 py-1.5 rounded-xl">
+                  Add Rp30.000 more for FREE Campus Delivery!
+                </p>
+                <div class="flex justify-between items-center pt-2 border-t border-dashed border-cream-300">
+                  <span class="font-heading font-bold text-base text-forest-800">Total Payment</span>
+                  <span id="summaryTotal" class="font-heading font-extrabold text-xl text-sehati-600">Rp0</span>
+                </div>
+              </div>
+
+              <!-- Customer Delivery Form -->
+              <form id="orderCheckoutForm" onsubmit="handleWhatsAppOrder(event)" class="mt-5 pt-4 border-t border-cream-200 space-y-3.5" novalidate>
+                <div>
+                  <label class="block text-xs font-bold text-forest-800 mb-1">Full Name *</label>
+                  <input type="text" id="custName" required placeholder="e.g., Kevin Wijaya" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-100 border border-cream-300 text-sm focus:outline-none focus:ring-2 focus:ring-sehati-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-forest-800 mb-1">WhatsApp Number *</label>
+                  <input type="tel" id="custPhone" required placeholder="e.g., 081234567890" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-100 border border-cream-300 text-sm focus:outline-none focus:ring-2 focus:ring-sehati-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-forest-800 mb-1">Campus / Kos Delivery Location *</label>
+                  <select id="custLocation" required onchange="toggleCustomLocationInput()" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-100 border border-cream-300 text-sm focus:outline-none focus:ring-2 focus:ring-sehati-500">
+                    <option value="">Select delivery spot...</option>
+                    <option value="President University Main Gate (Jababeka)">President University Main Gate</option>
+                    <option value="Student Housing / Beverly Park">Student Housing / Beverly Park</option>
+                    <option value="Elvis Tower / Meadow Green Kost">Elvis Tower / Meadow Green Kost</option>
+                    <option value="New Beverly Hills / Pavilion">New Beverly Hills / Pavilion</option>
+                    <option value="PresUniv Technology & Business Park">PresUniv Tech & Business Park</option>
+                    <option value="Custom">Other Jababeka Address (Type below)</option>
+                  </select>
+                  <input type="text" id="custCustomLocation" placeholder="Enter your exact kos / building name..." class="hidden mt-2 w-full px-3.5 py-2.5 rounded-xl bg-cream-100 border border-cream-300 text-sm focus:outline-none focus:ring-2 focus:ring-sehati-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-forest-800 mb-1">Notes (Spice level, extra sambal, etc.)</label>
+                  <input type="text" id="custNotes" placeholder="e.g., Sambal dipisah, tidak pakai timun" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-100 border border-cream-300 text-sm focus:outline-none focus:ring-2 focus:ring-sehati-500" />
+                </div>
+
+                <button type="submit" class="w-full inline-flex items-center justify-center gap-2 bg-forest-800 hover:bg-forest-700 text-white font-heading font-bold py-3.5 px-5 rounded-2xl shadow-soft transition active:scale-95">
+                  <!-- WhatsApp Icon -->
+                  <svg class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                  </svg>
+                  <span>Order via WhatsApp</span>
+                </button>
+                <p class="text-[11px] text-center text-forest-700/75">
+                  Sends formatted order directly to Toko Sehati WA (<span class="font-mono">+62 812-0000-0000</span> placeholder)
+                </p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. SEHATI STUDENT CREW (STUDENT JOB OPPORTUNITIES) ==================== -->
+    <section id="crew" class="py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Motivational Hero Banner -->
+        <div class="rounded-3xl bg-forest-800 text-cream-100 p-8 sm:p-12 shadow-soft relative overflow-hidden mb-14">
+          <div class="absolute right-0 top-0 w-72 h-72 bg-sehati-500/20 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="relative z-10 max-w-3xl space-y-4">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sehati-500 text-white text-xs font-bold uppercase tracking-wider">
+              🎓 Exclusively for President University Students
+            </span>
+            <h2 class="font-heading font-extrabold text-3xl sm:text-5xl text-white leading-tight">
+              "Study, Earn, and Grow Together with Toko Sehati!"
+            </h2>
+            <p class="text-sm sm:text-lg text-cream-200 leading-relaxed">
+              Looking for flexible part-time work around Jababeka that fits your class schedule? Join <strong>Sehati Student Crew</strong> and turn your spare breaks into extra pocket money and real startup experience.
+            </p>
+          </div>
+        </div>
+
+        <!-- Two Job Positions Cards -->
+        <div class="grid lg:grid-cols-2 gap-8 mb-14">
+          <!-- Position A: Food Delivery Partner -->
+          <div class="bg-white rounded-3xl p-7 sm:p-8 shadow-card border border-cream-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-5">
+                <span class="px-3.5 py-1.5 rounded-full bg-sehati-500/15 text-sehati-600 text-xs font-bold">Position A • Flexible Shifts</span>
+                <span class="font-heading font-extrabold text-sm text-forest-800 bg-cream-200 px-3 py-1 rounded-xl">Rp3k–Rp5k / Delivery + Tips</span>
+              </div>
+              <div class="flex items-center gap-3.5 mb-4">
+                <div class="w-12 h-12 rounded-2xl bg-forest-800 text-white flex items-center justify-center text-2xl shrink-0">🛵</div>
+                <div>
+                  <h3 class="font-heading font-extrabold text-2xl text-forest-800">Food Delivery Partner</h3>
+                  <p class="text-xs text-forest-700">Campus & Surrounding Kosan Zone</p>
+                </div>
+              </div>
+
+              <div class="space-y-4 text-sm text-forest-700 mt-5">
+                <div>
+                  <h4 class="font-heading font-bold text-forest-800 mb-1">📋 Job Description</h4>
+                  <p>Pick up freshly packed meals from Toko Sehati kitchen and deliver them promptly to students at President University gates, Student Housing, and Jababeka kosan.</p>
+                </div>
+                <div>
+                  <h4 class="font-heading font-bold text-forest-800 mb-1">✨ Job Benefits</h4>
+                  <ul class="list-disc list-inside space-y-1">
+                    <li>100% flexible working hours between your lectures</li>
+                    <li>Earn instant delivery fees + 100% customer tips</li>
+                    <li>Free meal bonus after completing 8 deliveries in a day</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="font-heading font-bold text-forest-800 mb-1">✅ Requirements</h4>
+                  <ul class="list-disc list-inside space-y-1">
+                    <li>Active President University student (valid Student ID / NIM)</li>
+                    <li>Own bicycle, motorcycle, or comfortable walking campus routes</li>
+                    <li>Friendly, punctual, and active on WhatsApp</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <button onclick="selectPositionAndScroll('Food Delivery Partner')" class="mt-6 w-full py-3.5 px-5 rounded-2xl bg-cream-200 hover:bg-sehati-500 text-forest-800 hover:text-white font-heading font-bold text-sm transition">
+              Apply as Delivery Partner →
+            </button>
+          </div>
+
+          <!-- Position B: Student Brand Ambassador -->
+          <div class="bg-white rounded-3xl p-7 sm:p-8 shadow-card border border-cream-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-5">
+                <span class="px-3.5 py-1.5 rounded-full bg-forest-800/10 text-forest-800 text-xs font-bold">Position B • Commission + Perks</span>
+                <span class="font-heading font-extrabold text-sm text-sehati-600 bg-sehati-500/10 px-3 py-1 rounded-xl">10% Order Commission</span>
+              </div>
+              <div class="flex items-center gap-3.5 mb-4">
+                <div class="w-12 h-12 rounded-2xl bg-sehati-500 text-white flex items-center justify-center text-2xl shrink-0">📣</div>
+                <div>
+                  <h3 class="font-heading font-extrabold text-2xl text-forest-800">Student Brand Ambassador</h3>
+                  <p class="text-xs text-forest-700">Campus Community & Social Media</p>
+                </div>
+              </div>
+
+              <div class="space-y-4 text-sm text-forest-700 mt-5">
+                <div>
+                  <h4 class="font-heading font-bold text-forest-800 mb-1">📋 Job Description</h4>
+                  <p>Promote Toko Sehati across campus clubs, class group chats, and Instagram/TikTok. Share your personal referral code and introduce weekly homemade menu specials.</p>
+                </div>
+                <div>
+                  <h4 class="font-heading font-bold text-forest-800 mb-1">✨ Job Benefits</h4>
+                  <ul class="list-disc list-inside space-y-1">
+                    <li>Earn 10% commission on every order using your referral code</li>
+                    <li>Weekly free lunch vouchers & exclusive crew merch</li>
+                    <li>Build marketing & startup growth portfolio before graduation</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="font-heading font-bold text-forest-800 mb-1">✅ Requirements</h4>
+                  <ul class="list-disc list-inside space-y-1">
+                    <li>Active President University student from any major/batch</li>
+                    <li>Enthusiastic communicator with strong campus network</li>
+                    <li>Enjoys sharing food reviews and campus content</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <button onclick="selectPositionAndScroll('Student Brand Ambassador')" class="mt-6 w-full py-3.5 px-5 rounded-2xl bg-cream-200 hover:bg-forest-800 text-forest-800 hover:text-white font-heading font-bold text-sm transition">
+              Apply as Brand Ambassador →
+            </button>
+          </div>
+        </div>
+
+        <!-- How to Apply Steps + Interactive Application Form -->
+        <div id="crewApplicationSection" class="grid lg:grid-cols-12 gap-8 items-start bg-cream-200/80 rounded-3xl p-6 sm:p-10 border border-cream-300">
+          <!-- Left 5 Cols: How to Apply Guide -->
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-sehati-600">Simple Onboarding</span>
+              <h3 class="font-heading font-extrabold text-2xl sm:text-3xl text-forest-800 mt-1">How to Apply</h3>
+              <p class="text-sm text-forest-700 mt-2">Start earning in less than 24 hours with our student-friendly onboarding process.</p>
+            </div>
+
+            <div class="space-y-4">
+              <div class="flex items-start gap-4 bg-white p-4 rounded-2xl border border-cream-300">
+                <span class="w-8 h-8 rounded-xl bg-forest-800 text-white font-heading font-bold text-sm flex items-center justify-center shrink-0">1</span>
+                <div>
+                  <h4 class="font-heading font-bold text-sm text-forest-800">Fill Out Student Form</h4>
+                  <p class="text-xs text-forest-700 mt-0.5">Submit your PresUniv Student ID (NIM), preferred role, and available hours.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4 bg-white p-4 rounded-2xl border border-cream-300">
+                <span class="w-8 h-8 rounded-xl bg-sehati-500 text-white font-heading font-bold text-sm flex items-center justify-center shrink-0">2</span>
+                <div>
+                  <h4 class="font-heading font-bold text-sm text-forest-800">Quick 10-Min Chat & Orientation</h4>
+                  <p class="text-xs text-forest-700 mt-0.5">We verify your student status via WhatsApp and activate your Crew Dashboard.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4 bg-white p-4 rounded-2xl border border-cream-300">
+                <span class="w-8 h-8 rounded-xl bg-forest-800 text-white font-heading font-bold text-sm flex items-center justify-center shrink-0">3</span>
+                <div>
+                  <h4 class="font-heading font-bold text-sm text-forest-800">Accept Tasks & Earn Weekly</h4>
+                  <p class="text-xs text-forest-700 mt-0.5">Pick campus delivery tasks or share referral codes whenever you're free!</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 7 Cols: Application Form -->
+          <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-cream-300">
+            <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-forest-800 mb-1">Sehati Student Crew Application</h3>
+            <p class="text-xs sm:text-sm text-forest-700 mb-6">Submit your details below—your live application status will immediately appear in the Crew Dashboard!</p>
+
+            <form id="crewApplicationForm" onsubmit="handleCrewApplication(event)" class="space-y-4" novalidate>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-forest-800 mb-1">Full Name *</label>
+                  <input type="text" id="appFullName" required placeholder="e.g., Sarah Amalia Putri" class="w-full px-4 py-3 rounded-xl bg-cream-100 border border-cream-300 text-sm focus:outline-none focus:ring-2 focus:ring-sehati-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-forest-800 mb-1">President University Student ID (NIM) *</label>
+                  <input type="text" id="appStudentId" required placeholder="e.g., 001202400123" class="w-full px-4 py-3 rounded-xl bg-cream-100 border border-cream-300 text-sm focus:outline-none focus:ring-2 focus:ring-sehati-500" />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-forest-800 mb-1">WhatsApp Number *</label>
+                  <input type="tel" id="appWhatsapp" required placeholder="e.g., 081298765432" class="w-full px-4 py-3 rounded-xl bg-cream-100 border border-cream-300 text-sm focus:outline-none focus:ring-2 focus:ring-sehati-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-forest-800 mb-1">Preferred Position *</label>
+                  <select id="appPosition" required class="w-full px-4 py-3 rounded-xl bg-cream-100 border border-cream-300 text-sm focus:outline-none focus:ring-2 focus:ring-sehati-500">
+                    <option value="">Choose position...</option>
+                    <option value="Food Delivery Partner">Food Delivery Partner</option>
+                    <option value="Student Brand Ambassador">Student Brand Ambassador</option>
+                    <option value="Both (Delivery + Ambassador)">Both (Delivery + Ambassador)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-forest-800 mb-2">Available Working Hours (Select at least one) *</label>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+                  <label class="flex items-center gap-2 p-2.5 rounded-xl bg-cream-100 border border-cream-300 cursor-pointer hover:border-sehati-500">
+                    <input type="checkbox" name="appHours" value="Morning (10:00–13:00)" class="accent-sehati-500 rounded" />
+                    <span>Morning (10–13)</span>
+                  </label>
+                  <label class="flex items-center gap-2 p-2.5 rounded-xl bg-cream-100 border border-cream-300 cursor-pointer hover:border-sehati-500">
+                    <input type="checkbox" name="appHours" value="Lunch Peak (12:00–15:00)" class="accent-sehati-500 rounded" />
+                    <span>Lunch (12–15)</span>
+                  </label>
+                  <label class="flex items-center gap-2 p-2.5 rounded-xl bg-cream-100 border border-cream-300 cursor-pointer hover:border-sehati-500">
+                    <input type="checkbox" name="appHours" value="Dinner (17:00–20:00)" class="accent-sehati-500 rounded" />
+                    <span>Dinner (17–20)</span>
+                  </label>
+                  <label class="flex items-center gap-2 p-2.5 rounded-xl bg-cream-100 border border-cream-300 cursor-pointer hover:border-sehati-500">
+                    <input type="checkbox" name="appHours" value="Weekend Flexible" class="accent-sehati-500 rounded" />
+                    <span>Weekends</span>
+                  </label>
+                </div>
+              </div>
+
+              <button type="submit" class="w-full bg-sehati-500 hover:bg-sehati-600 text-white font-heading font-bold py-4 px-6 rounded-2xl shadow-orange transition active:scale-95">
+                Submit Application
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. INTERACTIVE STUDENT CREW DASHBOARD ==================== -->
+    <section id="dashboard" class="py-16 sm:py-20 bg-cream-200/70 border-y border-cream-300">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Header & Demo Profile Switcher -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-sehati-600">Interactive Crew Portal Preview</span>
+            <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-forest-800 mt-1">Student Crew Dashboard</h2>
+            <p class="text-sm text-forest-700 mt-1">Accept live campus delivery tasks, track your completed orders, and monitor referral earnings.</p>
+          </div>
+
+          <!-- Active Profile Card -->
+          <div class="bg-white px-4 py-3 rounded-2xl border border-cream-300 shadow-sm flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-forest-800 text-cream-100 font-heading font-bold flex items-center justify-center text-base" id="dashAvatar">
+              AP
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <p id="dashCrewName" class="font-heading font-bold text-sm text-forest-800">Alex Pratama (PresUniv IT '24)</p>
+                <span id="dashStatusBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-green-100 text-green-800">Active Crew</span>
+              </div>
+              <p id="dashCrewRole" class="text-xs text-forest-700">Role: Food Delivery Partner & Ambassador • NIM: 001202400088</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 KPI Summary Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-8">
+          <div class="bg-white rounded-3xl p-5 sm:p-6 border border-cream-300 shadow-card">
+            <p class="text-xs font-semibold text-forest-700">Available Tasks</p>
+            <p id="kpiAvailableTasks" class="font-heading font-extrabold text-2xl sm:text-3xl text-sehati-600 mt-1">3</p>
+            <p class="text-[11px] text-forest-700/75 mt-1">Ready for campus pickup</p>
+          </div>
+          <div class="bg-white rounded-3xl p-5 sm:p-6 border border-cream-300 shadow-card">
+            <p class="text-xs font-semibold text-forest-700">Completed Deliveries</p>
+            <p id="kpiCompletedOrders" class="font-heading font-extrabold text-2xl sm:text-3xl text-forest-800 mt-1">28</p>
+            <p class="text-[11px] text-green-700 font-medium mt-1">+4 this week</p>
+          </div>
+          <div class="bg-white rounded-3xl p-5 sm:p-6 border border-cream-300 shadow-card">
+            <p class="text-xs font-semibold text-forest-700">Estimated Earnings</p>
+            <p id="kpiTotalEarnings" class="font-heading font-extrabold text-2xl sm:text-3xl text-forest-800 mt-1">Rp157.000</p>
+            <p class="text-[11px] text-forest-700/75 mt-1">Delivery fees + commissions</p>
+          </div>
+          <div class="bg-white rounded-3xl p-5 sm:p-6 border border-cream-300 shadow-card">
+            <p class="text-xs font-semibold text-forest-700">Referral Commissions</p>
+            <p id="kpiReferralComm" class="font-heading font-extrabold text-2xl sm:text-3xl text-sehati-600 mt-1">Rp45.000</p>
+            <p class="text-[11px] text-forest-700/75 mt-1">Code: <span class="font-mono font-bold text-forest-800">SEHATI-ALEX</span></p>
+          </div>
+        </div>
+
+        <!-- Two-Column Dashboard Body: Live Delivery Tasks & History -->
+        <div class="grid lg:grid-cols-12 gap-8">
+          <!-- Left 6 Cols: Interactive Available Delivery Tasks -->
+          <div class="lg:col-span-6 bg-white rounded-3xl p-6 border border-cream-300 shadow-card">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="font-heading font-bold text-lg text-forest-800">🛵 Live Campus Delivery Tasks</h3>
+                <p class="text-xs text-forest-700">Click "Accept Task" then "Mark Delivered" to simulate earning!</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold text-green-700 bg-green-100 px-2.5 py-1 rounded-full">
+                <span class="w-2 h-2 rounded-full bg-green-600 animate-pulse"></span> Live Feed
+              </span>
+            </div>
+
+            <div id="deliveryTasksList" class="space-y-3.5">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+
+          <!-- Right 6 Cols: Completed Orders & Commission History -->
+          <div class="lg:col-span-6 bg-white rounded-3xl p-6 border border-cream-300 shadow-card">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="font-heading font-bold text-lg text-forest-800">📜 Completed Orders & Commission History</h3>
+                <p class="text-xs text-forest-700">Recent payouts & referral rewards</p>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-cream-200 text-[11px] uppercase tracking-wider text-forest-700">
+                    <th class="py-2.5 pr-3">Order / Type</th>
+                    <th class="py-2.5 px-3">Destination / Detail</th>
+                    <th class="py-2.5 pl-3 text-right">Earned</th>
+                  </tr>
+                </thead>
+                <tbody id="crewHistoryTableBody" class="divide-y divide-cream-200 text-xs sm:text-sm">
+                  <!-- Populated dynamically by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. ABOUT US, CONTACT & LOCATION ==================== -->
+    <section id="about" class="py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Story & Highlighted Mission -->
+        <div class="grid lg:grid-cols-12 gap-10 items-center mb-16">
+          <div class="lg:col-span-6 space-y-5">
+            <span class="text-xs font-bold uppercase tracking-widest text-sehati-600">Our Story</span>
+            <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-forest-800 leading-tight">
+              Born Beside Campus to Nourish & Empower Students.
+            </h2>
+            <p class="text-sm sm:text-base text-forest-700 leading-relaxed">
+              Living away from home as a university student in Cikarang often means choosing between expensive delivery apps or skipping healthy meals during hectic exam weeks. <strong>Toko Sehati</strong> started with a simple kitchen near President University—cooking warm, comforting Indonesian favorites at honest student prices.
+            </p>
+            <p class="text-sm sm:text-base text-forest-700 leading-relaxed">
+              Today, we operate as a community-powered campus startup where students don't just order great food—they run the delivery network, promote campus deals, and build financial confidence together.
+            </p>
+
+            <!-- Highlighted Mission Box -->
+            <div class="p-6 rounded-3xl bg-forest-800 text-cream-100 border-l-4 border-sehati-500 shadow-soft">
+              <p class="text-xs uppercase tracking-wider font-bold text-sehati-400 mb-1.5">Our Core Mission</p>
+              <blockquote class="font-heading font-bold text-base sm:text-lg leading-snug text-white">
+                "Our mission is not only to provide affordable homemade meals but also to create opportunities for students to become financially independent while studying."
+              </blockquote>
+            </div>
+          </div>
+
+          <!-- Contact & Editable Location Card -->
+          <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-cream-300 space-y-6">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-heading font-extrabold text-2xl text-forest-800">Visit or Contact Us</h3>
+                <p class="text-xs text-forest-700">Jababeka Education Park, Cikarang</p>
+              </div>
+              <a
+                href="https://wa.me/6281200000000?text=Halo%20Toko%20Sehati!%20Saya%20mau%20tanya%20seputar%20menu%20/%20Student%20Crew."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-2xl shadow transition"
+              >
+                <span>💬 Chat WhatsApp</span>
+              </a>
+            </div>
+
+            <!-- Info Grid -->
+            <div class="grid sm:grid-cols-2 gap-4 text-sm">
+              <div class="p-4 rounded-2xl bg-cream-100 border border-cream-300">
+                <p class="text-xs font-bold text-sehati-600 uppercase mb-1">⏰ Operating Hours</p>
+                <p class="font-semibold text-forest-800">Mon – Sat: 09:00 – 21:00 WIB</p>
+                <p class="text-xs text-forest-700 mt-0.5">Sunday: Pre-Order & Event Catering</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-cream-100 border border-cream-300">
+                <p class="text-xs font-bold text-sehati-600 uppercase mb-1">📱 WhatsApp Hotline</p>
+                <p class="font-semibold text-forest-800 font-mono">+62 812-0000-0000</p>
+                <p class="text-xs text-forest-700 mt-0.5">(Editable business contact placeholder)</p>
+              </div>
+            </div>
+
+            <!-- Editable Address Placeholder -->
+            <div class="p-4 rounded-2xl bg-cream-100 border border-cream-300">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <p class="text-xs font-bold text-sehati-600 uppercase">📍 Kitchen & Pickup Location</p>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-cream-300 text-forest-800">Editable Placeholder</span>
+              </div>
+              <p id="editableAddressText" contenteditable="true" class="font-semibold text-sm text-forest-800 focus:outline-none focus:ring-2 focus:ring-sehati-500 rounded px-1">
+                Jl. Ki Hajar Dewantara No. 88 (Near President University Main Gate), Jababeka Education Park, Cikarang Baru, Bekasi, Indonesia
+              </p>
+              <p class="text-[11px] text-forest-700/75 mt-1">Tip: Click the address text above to customize your exact stall address.</p>
+            </div>
+
+            <!-- Google Maps Placeholder Embed (President University Jababeka Area) -->
+            <div class="rounded-2xl overflow-hidden border border-cream-300 relative h-56 bg-cream-200">
+              <iframe
+                title="Toko Sehati Location Near President University Jababeka"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=107.1635%2C-6.2905%2C107.1785%2C-6.2805&amp;layer=mapnik&amp;marker=-6.2852%2C107.1706"
+                class="w-full h-full border-0"
+                loading="lazy"
+              ></iframe>
+              <div class="absolute bottom-3 left-3 bg-white/95 backdrop-blur px-3 py-1.5 rounded-xl shadow text-xs font-bold text-forest-800 border border-cream-300">
+                📍 Jababeka • Near President University (-6.2852, 107.1706)
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-forest-900 text-cream-200 py-12 border-t border-forest-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="text-center md:text-left">
+        <span class="font-heading font-extrabold text-xl text-white tracking-tight">TOKO SEHATI</span>
+        <p class="text-xs text-sehati-400 font-semibold mt-0.5">Good Food, Good People, Good Opportunities.</p>
+        <p class="text-xs text-cream-200/70 mt-2">Near President University, Jababeka, Cikarang, Indonesia.</p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-5 text-xs font-semibold">
+        <button onclick="navigateTo('home')" class="hover:text-sehati-400 transition">Home</button>
+        <button onclick="navigateTo('menu')" class="hover:text-sehati-400 transition">Menu & Order</button>
+        <button onclick="navigateTo('crew')" class="hover:text-sehati-400 transition">Sehati Student Crew</button>
+        <button onclick="navigateTo('dashboard')" class="hover:text-sehati-400 transition">Crew Dashboard</button>
+        <button onclick="navigateTo('about')" class="hover:text-sehati-400 transition">Location</button>
+      </div>
+      <p class="text-xs text-cream-200/60">© 2026 Toko Sehati Campus Platform.</p>
+    </div>
+  </footer>
+
+  <!-- ==================== MOBILE FLOATING CART BAR ==================== -->
+  <div id="mobileFloatingCart" class="fixed bottom-4 left-4 right-4 z-30 md:hidden hidden">
+    <button onclick="toggleCartDrawer(true)" class="w-full bg-forest-800 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-forest-700 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span id="floatingCartCount" class="px-2.5 py-1 rounded-xl bg-sehati-500 text-xs font-extrabold">0 items</span>
+        <span class="font-heading font-bold text-sm">View Order & Checkout</span>
+      </div>
+      <span id="floatingCartTotal" class="font-heading font-extrabold text-base text-sehati-400">Rp0</span>
+    </button>
+  </div>
+
+  <!-- ==================== SLIDE-OVER CART DRAWER (MOBILE & QUICK ACCESS) ==================== -->
+  <div id="cartDrawerOverlay" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCartDrawer(false)" class="absolute inset-0 bg-forest-900/60 backdrop-blur-xs"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-cream-100 shadow-2xl flex flex-col justify-between p-6 overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-cream-300">
+          <h3 class="font-heading font-extrabold text-xl text-forest-800">🛒 Your Sehati Cart</h3>
+          <button onclick="toggleCartDrawer(false)" class="p-2 rounded-xl bg-cream-200 text-forest-800 hover:bg-cream-300">✕</button>
+        </div>
+        <div id="drawerCartList" class="py-4 space-y-3 divide-y divide-cream-200">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-cream-300 space-y-3">
+        <div class="flex justify-between text-sm text-forest-700">
+          <span>Subtotal</span>
+          <span id="drawerSubtotal" class="font-bold text-forest-800">Rp0</span>
+        </div>
+        <div class="flex justify-between text-sm text-forest-700">
+          <span>Delivery Fee</span>
+          <span id="drawerDelivery" class="font-bold text-forest-800">Rp0</span>
+        </div>
+        <div class="flex justify-between text-base font-heading font-extrabold text-forest-800 pt-2 border-t border-dashed border-cream-300">
+          <span>Total</span>
+          <span id="drawerTotal" class="text-sehati-600">Rp0</span>
+        </div>
+        <button onclick="toggleCartDrawer(false); scrollToCheckoutForm()" class="w-full py-3.5 rounded-2xl bg-sehati-500 hover:bg-sehati-600 text-white font-heading font-bold text-sm shadow-orange transition">
+          Proceed to Delivery Details →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== WHATSAPP ORDER CONFIRMATION MODAL ==================== -->
+  <div id="orderSuccessModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-900/60 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-cream-300 space-y-4">
+      <div class="w-14 h-14 rounded-2xl bg-green-100 text-green-700 flex items-center justify-center text-3xl mx-auto">
+        ✅
+      </div>
+      <div class="text-center">
+        <h3 class="font-heading font-extrabold text-xl text-forest-800">Order Ready for WhatsApp!</h3>
+        <p class="text-xs sm:text-sm text-forest-700 mt-1">Your itemized order receipt has been prepared. Click below if WhatsApp didn't open automatically.</p>
+      </div>
+      <pre id="orderReceiptPreview" class="bg-cream-100 border border-cream-300 rounded-2xl p-3.5 text-xs font-mono text-forest-800 whitespace-pre-wrap max-h-48 overflow-y-auto"></pre>
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <a id="waDirectLink" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-3 px-4 rounded-xl bg-green-600 hover:bg-green-700 text-white font-heading font-bold text-sm transition">
+          Open WhatsApp Chat
+        </a>
+        <button onclick="closeOrderModal()" class="py-3 px-4 rounded-xl bg-cream-200 hover:bg-cream-300 text-forest-800 font-semibold text-sm transition">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toastContainer" class="fixed top-20 right-4 z-50 space-y-2 max-w-xs sm:max-w-sm pointer-events-none"></div>
+
+  <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. EDITABLE BUSINESS CONFIGURATION & MENU DATA
+    // =========================================================================
+    const BUSINESS_CONFIG = {
+      whatsappNumber: '6281200000000', // Editable placeholder WhatsApp number (format: 628...)
+      deliveryFee: 3000,               // Rp3.000 flat campus delivery fee
+      freeDeliveryThreshold: 30000     // Free campus delivery at Rp30.000+
+    };
+
+    const MENU_ITEMS = [
+      // Rice Meals (All items from screenshot + Telur Balado + Nasi)
+      {
+        id: 'rm-1',
+        name: 'Fried Chicken + Nasi',
+        category: 'Rice Meals',
+        price: 15000,
+        badge: 'Best Value',
+        desc: 'Crispy golden homemade fried chicken served with warm steamed rice & chili sauce.',
+        img: 'https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'rm-2',
+        name: 'Chicken Geprek + Nasi',
+        category: 'Rice Meals',
+        price: 15000,
+        badge: '🔥 Most Ordered',
+        desc: 'Crunchy smashed chicken topped with fiery fresh garlic sambal bawang & steamed rice.',
+        img: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'rm-3',
+        name: 'Chicken Pop + Nasi',
+        category: 'Rice Meals',
+        price: 16000,
+        badge: 'Easy Bite',
+        desc: 'Bite-sized seasoned crispy chicken popcorn over fluffy white rice with savory sauce.',
+        img: 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'rm-4',
+        name: 'Chicken Katsu + Nasi',
+        category: 'Rice Meals',
+        price: 18000,
+        badge: 'Student Favorite',
+        desc: 'Crispy panko-breaded chicken fillet sliced over warm rice with katsu & mayo drizzle.',
+        img: 'https://images.unsplash.com/photo-1604908554025-e477d54e85e0?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'rm-5',
+        name: 'Chicken Teriyaki + Nasi',
+        category: 'Rice Meals',
+        price: 18000,
+        badge: 'Sweet & Savory',
+        desc: 'Tender pan-seared chicken glazed in homemade sweet soy teriyaki sauce & sesame.',
+        img: 'https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'rm-6',
+        name: 'Ayam Kecap + Nasi',
+        category: 'Rice Meals',
+        price: 15000,
+        badge: 'Comfort Classic',
+        desc: 'Home-style braised chicken simmered in rich Indonesian sweet soy sauce, garlic & onion.',
+        img: 'https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'rm-7',
+        name: 'Ayam Mentega + Nasi',
+        category: 'Rice Meals',
+        price: 17000,
+        badge: 'Rich Flavor',
+        desc: 'Juicy fried chicken tossed in aromatic butter, Worcestershire & sweet soy glaze.',
+        img: 'https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'rm-8',
+        name: 'Cumi Asin Balado + Nasi',
+        category: 'Rice Meals',
+        price: 19000,
+        badge: '🌶️ Spicy Hit',
+        desc: 'Savory salted baby squid stir-fried in rich red Padang-style balado chili paste.',
+        img: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'rm-9',
+        name: 'Nasi Goreng Gila',
+        category: 'Rice Meals',
+        price: 15000,
+        badge: 'Hearty Portion',
+        desc: 'Wok-fried Indonesian fried rice loaded with chicken, meatballs, sausage & egg.',
+        img: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'rm-10',
+        name: 'Sate Ayam + Nasi',
+        category: 'Rice Meals',
+        price: 18000,
+        badge: 'Grilled Special',
+        desc: 'Char-grilled chicken skewers served with creamy homemade peanut sauce & steamed rice.',
+        img: 'https://images.unsplash.com/photo-1529563021893-cc83c992d75d?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'rm-11',
+        name: 'Telur Balado + Nasi',
+        category: 'Rice Meals',
+        price: 12000,
+        badge: 'Super Hemat',
+        desc: 'Two golden-fried eggs coated in fragrant red tomato-chili balado sauce with warm rice.',
+        img: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=600&q=80'
+      },
+
+      // Chicken Dishes (A La Carte)
+      {
+        id: 'cd-1',
+        name: 'Ayam Geprek Sambal Bawang',
+        category: 'Chicken Dishes',
+        price: 12000,
+        badge: 'A La Carte',
+        desc: 'Crispy smashed chicken (without rice) topped with generous homemade garlic chili.',
+        img: 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'cd-2',
+        name: 'Ayam Kecap Rumahan',
+        category: 'Chicken Dishes',
+        price: 12000,
+        badge: 'A La Carte',
+        desc: 'Tender home-cooked sweet soy chicken portion—great for sharing in your kos.',
+        img: 'https://images.unsplash.com/photo-1606728035253-49e8a23146de?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'cd-3',
+        name: 'Chicken Katsu Crispy',
+        category: 'Chicken Dishes',
+        price: 14000,
+        badge: 'A La Carte',
+        desc: 'Extra crunchy golden chicken katsu cutlet served with tangy tonkatsu sauce.',
+        img: 'https://images.unsplash.com/photo-1585325701165-351af916e581?auto=format&fit=crop&w=600&q=80'
+      },
+
+      // Noodles & Veggies
+      {
+        id: 'nv-1',
+        name: 'Mie Goreng Spesial Sehati',
+        category: 'Noodles & Veggies',
+        price: 14000,
+        badge: 'Wok Fried',
+        desc: 'Savory Javanese-style stir-fried egg noodles with shredded chicken, greens & sunny egg.',
+        img: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'nv-2',
+        name: 'Tumis Kangkung Bawang Putih',
+        category: 'Noodles & Veggies',
+        price: 10000,
+        badge: 'Fresh Veggie',
+        desc: 'Crisp water spinach stir-fried over high heat with fragrant garlic & oyster sauce.',
+        img: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&q=80'
+      },
+
+      // Snacks
+      {
+        id: 'sn-1',
+        name: 'Tahu Crispy Lada Garam',
+        category: 'Snacks',
+        price: 10000,
+        badge: 'Study Snack',
+        desc: 'Crunchy golden tofu cubes tossed with aromatic chili, garlic & salt-pepper seasoning.',
+        img: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'sn-2',
+        name: 'Cireng Bumbu Rujak',
+        category: 'Snacks',
+        price: 10000,
+        badge: 'Crispy & Chewy',
+        desc: 'Traditional crispy tapioca fritters served with sweet, tangy & spicy palm sugar rujak dip.',
+        img: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'sn-3',
+        name: 'Pisang Goreng Cokelat Keju',
+        category: 'Snacks',
+        price: 12000,
+        badge: 'Sweet Treat',
+        desc: 'Warm crispy fried bananas generously topped with grated cheddar cheese & chocolate.',
+        img: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80'
+      },
+
+      // Drinks
+      {
+        id: 'dr-1',
+        name: 'Es Teh Manis Jumbo',
+        category: 'Drinks',
+        price: 5000,
+        badge: 'Refreshing',
+        desc: 'Large chilled Indonesian jasmine sweet iced tea—the ultimate campus meal companion.',
+        img: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'dr-2',
+        name: 'Es Jeruk Segar',
+        category: 'Drinks',
+        price: 7000,
+        badge: 'Vitamin C',
+        desc: 'Freshly squeezed sweet Indonesian citrus over ice for hot Cikarang afternoons.',
+        img: 'https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'dr-3',
+        name: 'Es Kopi Susu Mahasiswa',
+        category: 'Drinks',
+        price: 12000,
+        badge: '☕ Exam Fuel',
+        desc: 'Creamy iced palm sugar milk coffee brewed to keep you focused during late study sessions.',
+        img: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80'
+      }
+    ];
+
+    const CATEGORIES = ['All', 'Rice Meals', 'Chicken Dishes', 'Noodles & Veggies', 'Snacks', 'Drinks'];
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    let activeCategory = 'All';
+    let cart = {}; // { itemId: quantity }
+
+    // Student Crew Dashboard State
+    let crewState = {
+      name: "Alex Pratama (PresUniv IT '24)",
+      nim: '001202400088',
+      role: 'Food Delivery Partner & Ambassador',
+      status: 'Active Crew',
+      statusType: 'active', // 'active' | 'pending'
+      completedOrders: 28,
+      deliveryEarnings: 112000,
+      referralEarnings: 45000,
+      availableTasks: [
+        {
+          id: 'SH-104',
+          items: '2x Chicken Geprek + Nasi, 2x Es Teh Manis Jumbo',
+          destination: 'Student Housing / Beverly Park Block B',
+          fee: 4000,
+          status: 'available' // 'available' | 'accepted'
+        },
+        {
+          id: 'SH-105',
+          items: '1x Chicken Katsu + Nasi, 1x Es Kopi Susu Mahasiswa',
+          destination: 'President University Main Gate',
+          fee: 3500,
+          status: 'available'
+        },
+        {
+          id: 'SH-106',
+          items: '3x Nasi Goreng Gila, 1x Tahu Crispy Lada Garam',
+          destination: 'Elvis Tower / Meadow Green Kost',
+          fee: 5000,
+          status: 'available'
+        }
+      ],
+      history: [
+        { code: '#SH-101', detail: 'Delivered to New Beverly Hills', amount: 4500, type: 'Delivery' },
+        { code: 'REF-09', detail: 'Referral Order (Rina - Law \'23)', amount: 4500, type: 'Commission' },
+        { code: '#SH-098', detail: 'Delivered to PresUniv Gate', amount: 3500, type: 'Delivery' },
+        { code: '#SH-095', detail: 'Delivered to Student Housing A', amount: 4000, type: 'Delivery' }
+      ]
+    };
+
+    // =========================================================================
+    // 3. UTILITY FUNCTIONS (IDR FORMATTING, TOASTS, NAVIGATION)
+    // =========================================================================
+    function formatIDR(amount) {
+      return 'Rp' + amount.toLocaleString('id-ID');
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const bgClass = type === 'error'
+        ? 'bg-red-600 text-white'
+        : 'bg-forest-800 text-cream-100 border border-forest-700';
+
+      toast.className = `${bgClass} px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-semibold flex items-center gap-2.5 transform transition-all duration-300 translate-y-2 opacity-0 pointer-events-auto`;
+      toast.innerHTML = `
+        <span>${type === 'error' ? '⚠️' : '✅'}</span>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function navigateTo(sectionId) {
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        if (btn.dataset.nav === sectionId) {
+          btn.classList.add('bg-cream-200', 'text-sehati-600');
+        } else {
+          btn.classList.remove('bg-cream-200', 'text-sehati-600');
+        }
+      });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('hidden');
+    }
+
+    // =========================================================================
+    // 4. MENU RENDERING & FILTERING
+    // =========================================================================
+    function renderCategories() {
+      const bar = document.getElementById('categoryFilterBar');
+      bar.innerHTML = CATEGORIES.map(cat => {
+        const isActive = cat === activeCategory;
+        return `
+          <button
+            onclick="setCategory('${cat}')"
+            class="shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-heading font-bold transition ${
+              isActive
+                ? 'bg-forest-800 text-white shadow-soft'
+                : 'bg-white text-forest-800 border border-cream-300 hover:bg-cream-100'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderCategories();
+      renderMenu();
+    }
+
+    function resetMenuFilter() {
+      activeCategory = 'All';
+      document.getElementById('menuSearchInput').value = '';
+      renderCategories();
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById('menuGrid');
+      const emptyState = document.getElementById('emptyMenuState');
+      const query = document.getElementById('menuSearchInput').value.trim().toLowerCase();
+
+      const filtered = MENU_ITEMS.filter(item => {
+        const matchCat = activeCategory === 'All' || item.category === activeCategory;
+        const matchQuery = item.name.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map(item => {
+        const qty = cart[item.id] || 0;
+        return `
+          <div class="bg-white rounded-3xl overflow-hidden shadow-card border border-cream-300/80 hover:shadow-soft transition flex flex-col justify-between group">
+            <div>
+              <div class="relative h-44 overflow-hidden bg-cream-200">
+                <img
+                  src="${item.img}"
+                  onerror="this.src='https://placehold.co/600x400/FAF3E8/1B4332?text=${encodeURIComponent(item.name)}'"
+                  alt="${item.name}"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 text-forest-800 text-[11px] font-bold shadow-sm">
+                  ${item.badge}
+                </span>
+                <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-xl bg-forest-800/90 text-cream-100 text-[10px] font-semibold">
+                  ${item.category}
+                </span>
+              </div>
+
+              <div class="p-5 pb-3">
+                <h3 class="font-heading font-bold text-base sm:text-lg text-forest-800 leading-snug">${item.name}</h3>
+                <p class="text-xs text-forest-700/85 mt-1.5 line-clamp-2 leading-relaxed">${item.desc}</p>
+              </div>
+            </div>
+
+            <div class="px-5 pb-5 pt-2 flex items-center justify-between gap-3">
+              <div>
+                <span class="text-[10px] uppercase font-bold text-forest-700/70 block">Price</span>
+                <span class="font-heading font-extrabold text-base sm:text-lg text-sehati-600">${formatIDR(item.price)}</span>
+              </div>
+
+              ${
+                qty === 0
+                  ? `<button onclick="updateCartQty('${item.id}', 1)" class="inline-flex items-center gap-1.5 bg-sehati-500 hover:bg-sehati-600 text-white font-heading font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-sm transition active:scale-95">
+                      <span>+ Add</span>
+                    </button>`
+                  : `<div class="inline-flex items-center gap-2 bg-cream-200 border border-cream-300 rounded-xl p-1">
+                      <button onclick="updateCartQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-white text-forest-800 font-bold hover:bg-sehati-500 hover:text-white transition">−</button>
+                      <span class="w-6 text-center font-heading font-bold text-sm text-forest-800">${qty}</span>
+                      <button onclick="updateCartQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-forest-800 text-white font-bold hover:bg-sehati-500 transition">+</button>
+                    </div>`
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 5. CART MANAGEMENT & WHATSAPP CHECKOUT
+    // =========================================================================
+    function updateCartQty(itemId, delta) {
+      const current = cart[itemId] || 0;
+      const next = current + delta;
+      if (next <= 0) {
+        delete cart[itemId];
+      } else {
+        cart[itemId] = next;
+        if (current === 0) {
+          const item = MENU_ITEMS.find(m => m.id === itemId);
+          showToast(`Added ${item.name} to cart`);
+        }
+      }
+      renderMenu();
+      renderCartUI();
+    }
+
+    function clearCart() {
+      if (Object.keys(cart).length === 0) return;
+      cart = {};
+      renderMenu();
+      renderCartUI();
+      showToast('Cart cleared');
+    }
+
+    function calculateTotals() {
+      let totalItems = 0;
+      let subtotal = 0;
+      const entries = [];
+
+      for (const [id, qty] of Object.entries(cart)) {
+        const item = MENU_ITEMS.find(m => m.id === id);
+        if (item && qty > 0) {
+          totalItems += qty;
+          subtotal += item.price * qty;
+          entries.push({ ...item, qty, lineTotal: item.price * qty });
+        }
+      }
+
+      const deliveryFee = subtotal === 0
+        ? 0
+        : (subtotal >= BUSINESS_CONFIG.freeDeliveryThreshold ? 0 : BUSINESS_CONFIG.deliveryFee);
+
+      const grandTotal = subtotal + deliveryFee;
+      return { totalItems, subtotal, deliveryFee, grandTotal, entries };
+    }
+
+    function renderCartUI() {
+      const { totalItems, subtotal, deliveryFee, grandTotal, entries } = calculateTotals();
+
+      // Header & Mobile Floating Pill Badges
+      document.getElementById('headerCartCount').textContent = totalItems;
+      const floatingBar = document.getElementById('mobileFloatingCart');
+      if (totalItems > 0) {
+        floatingBar.classList.remove('hidden');
+        document.getElementById('floatingCartCount').textContent = `${totalItems} item${totalItems > 1 ? 's' : ''}`;
+        document.getElementById('floatingCartTotal').textContent = formatIDR(grandTotal);
+      } else {
+        floatingBar.classList.add('hidden');
+      }
+
+      // Render Cart Item HTML helper
+      const renderItemsHTML = () => {
+        if (entries.length === 0) {
+          return `
+            <div class="py-8 text-center">
+              <p class="text-2xl mb-1">🍱</p>
+              <p class="text-xs font-semibold text-forest-700">Your cart is empty.</p>
+              <p class="text-[11px] text-forest-700/70 mt-0.5">Tap "+ Add" on any dish to start ordering!</p>
+            </div>
+          `;
+        }
+        return entries.map(entry => `
+          <div class="pt-3 first:pt-0 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="font-heading font-bold text-xs sm:text-sm text-forest-800 truncate">${entry.name}</p>
+              <p class="text-xs text-sehati-600 font-semibold">${formatIDR(entry.lineTotal)}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="updateCartQty('${entry.id}', -1)" class="w-6 h-6 rounded-lg bg-cream-200 text-forest-800 text-xs font-bold hover:bg-sehati-500 hover:text-white">−</button>
+              <span class="w-5 text-center text-xs font-bold text-forest-800">${entry.qty}</span>
+              <button onclick="updateCartQty('${entry.id}', 1)" class="w-6 h-6 rounded-lg bg-forest-800 text-white text-xs font-bold hover:bg-sehati-500">+</button>
+            </div>
+          </div>
+        `).join('');
+      };
+
+      // Update Embedded Summary Panel
+      document.getElementById('embeddedCartList').innerHTML = renderItemsHTML();
+      document.getElementById('summarySubtotal').textContent = formatIDR(subtotal);
+      document.getElementById('summaryDelivery').textContent = subtotal > 0 && deliveryFee === 0 ? 'FREE (Rp0)' : formatIDR(deliveryFee);
+      document.getElementById('summaryTotal').textContent = formatIDR(grandTotal);
+
+      const hint = document.getElementById('freeDeliveryHint');
+      if (subtotal === 0) {
+        hint.textContent = 'Free Campus Delivery for orders ≥ Rp30.000!';
+        hint.className = 'text-[11px] text-forest-700 font-medium bg-cream-200 px-3 py-1.5 rounded-xl';
+      } else if (subtotal >= BUSINESS_CONFIG.freeDeliveryThreshold) {
+        hint.textContent = '🎉 Yay! You unlocked FREE Campus Delivery!';
+        hint.className = 'text-[11px] text-green-800 font-bold bg-green-100 px-3 py-1.5 rounded-xl';
+      } else {
+        const diff = BUSINESS_CONFIG.freeDeliveryThreshold - subtotal;
+        hint.textContent = `Add ${formatIDR(diff)} more for FREE Campus Delivery!`;
+        hint.className = 'text-[11px] text-sehati-600 font-medium bg-sehati-500/10 px-3 py-1.5 rounded-xl';
+      }
+
+      // Update Slide-over Drawer
+      document.getElementById('drawerCartList').innerHTML = renderItemsHTML();
+      document.getElementById('drawerSubtotal').textContent = formatIDR(subtotal);
+      document.getElementById('drawerDelivery').textContent = subtotal > 0 && deliveryFee === 0 ? 'FREE (Rp0)' : formatIDR(deliveryFee);
+      document.getElementById('drawerTotal').textContent = formatIDR(grandTotal);
+    }
+
+    function toggleCartDrawer(open) {
+      const drawer = document.getElementById('cartDrawerOverlay');
+      if (open) {
+        drawer.classList.remove('hidden');
+      } else {
+        drawer.classList.add('hidden');
+      }
+    }
+
+    function scrollToCheckoutForm() {
+      const form = document.getElementById('orderCheckoutForm');
+      if (form) {
+        form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        document.getElementById('custName').focus();
+      }
+    }
+
+    function toggleCustomLocationInput() {
+      const select = document.getElementById('custLocation');
+      const customInput = document.getElementById('custCustomLocation');
+      if (select.value === 'Custom') {
+        customInput.classList.remove('hidden');
+        customInput.required = true;
+      } else {
+        customInput.classList.add('hidden');
+        customInput.required = false;
+      }
+    }
+
+    function handleWhatsAppOrder(event) {
+      event.preventDefault();
+      const { subtotal, deliveryFee, grandTotal, entries } = calculateTotals();
+
+      if (entries.length === 0) {
+        showToast('Please add at least one menu item to your cart first.', 'error');
+        return;
+      }
+
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const locSelect = document.getElementById('custLocation').value;
+      const customLoc = document.getElementById('custCustomLocation').value.trim();
+      const notes = document.getElementById('custNotes').value.trim();
+
+      const finalLocation = locSelect === 'Custom' ? customLoc : locSelect;
+
+      if (!name || !phone || !finalLocation) {
+        showToast('Please complete your Name, WhatsApp Number, and Delivery Location.', 'error');
+        return;
+      }
+
+      // Build Formatted WhatsApp Order Receipt
+      const itemLines = entries
+        .map((item, idx) => `${idx + 1}. ${item.name} (${item.qty}x) - ${formatIDR(item.lineTotal)}`)
+        .join('\n');
+
+      const receiptText =
+`Halo *TOKO SEHATI*! Saya mau pesan makanan:
+
+*Detail Pelanggan:*
+• Nama: ${name}
+• No. WA: ${phone}
+• Lokasi Antar: ${finalLocation}
+${notes ? `• Catatan: ${notes}\n` : ''}
+*Pesanan:*
+${itemLines}
+
+• Subtotal: ${formatIDR(subtotal)}
+• Ongkir Kampus: ${deliveryFee === 0 ? 'GRATIS (Rp0)' : formatIDR(deliveryFee)}
+*Total Bayar: ${formatIDR(grandTotal)}*
+
+Terima kasih! Good Food, Good People, Good Opportunities.`;
+
+      const waUrl = `https://wa.me/${BUSINESS_CONFIG.whatsappNumber}?text=${encodeURIComponent(receiptText)}`;
+
+      document.getElementById('orderReceiptPreview').textContent = receiptText;
+      document.getElementById('waDirectLink').href = waUrl;
+      const modal = document.getElementById('orderSuccessModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      showToast('Order validated! Opening WhatsApp...');
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    function closeOrderModal() {
+      const modal = document.getElementById('orderSuccessModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // 6. SEHATI STUDENT CREW APPLICATION & INTERACTIVE DASHBOARD
+    // =========================================================================
+    function selectPositionAndScroll(positionName) {
+      const select = document.getElementById('appPosition');
+      select.value = positionName;
+      document.getElementById('crewApplicationSection').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('appFullName').focus();
+    }
+
+    function handleCrewApplication(event) {
+      event.preventDefault();
+      const fullName = document.getElementById('appFullName').value.trim();
+      const studentId = document.getElementById('appStudentId').value.trim();
+      const whatsapp = document.getElementById('appWhatsapp').value.trim();
+      const position = document.getElementById('appPosition').value;
+      const checkedHours = Array.from(document.querySelectorAll('input[name="appHours"]:checked')).map(cb => cb.value);
+
+      if (!fullName || !studentId || !whatsapp || !position) {
+        showToast('Please fill in all required applicant details.', 'error');
+        return;
+      }
+
+      if (checkedHours.length === 0) {
+        showToast('Please select at least one available working shift.', 'error');
+        return;
+      }
+
+      // Update Crew Dashboard State with the New Applicant
+      crewState.name = `${fullName} (PresUniv)`;
+      crewState.nim = studentId;
+      crewState.role = position;
+      crewState.status = 'Application Under Review';
+      crewState.statusType = 'pending';
+
+      renderDashboard();
+      event.target.reset();
+      showToast(`Application submitted! Welcome ${fullName}, check your live status in the Dashboard.`);
+      setTimeout(() => navigateTo('dashboard'), 900);
+    }
+
+    function renderDashboard() {
+      // Profile Header
+      const initials = crewState.name
+        .split(' ')
+        .slice(0, 2)
+        .map(w => w[0])
+        .join('')
+        .toUpperCase();
+
+      document.getElementById('dashAvatar').textContent = initials || 'SC';
+      document.getElementById('dashCrewName').textContent = crewState.name;
+      document.getElementById('dashCrewRole').textContent = `Role: ${crewState.role} • NIM: ${crewState.nim}`;
+
+      const badge = document.getElementById('dashStatusBadge');
+      badge.textContent = crewState.status;
+      if (crewState.statusType === 'pending') {
+        badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800';
+      } else {
+        badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-green-100 text-green-800';
+      }
+
+      // KPIs
+      document.getElementById('kpiAvailableTasks').textContent = crewState.availableTasks.length;
+      document.getElementById('kpiCompletedOrders').textContent = crewState.completedOrders;
+      document.getElementById('kpiTotalEarnings').textContent = formatIDR(crewState.deliveryEarnings + crewState.referralEarnings);
+      document.getElementById('kpiReferralComm').textContent = formatIDR(crewState.referralEarnings);
+
+      // Delivery Tasks List
+      const tasksContainer = document.getElementById('deliveryTasksList');
+      if (crewState.availableTasks.length === 0) {
+        tasksContainer.innerHTML = `
+          <div class="p-6 rounded-2xl bg-cream-100 border border-cream-300 text-center">
+            <p class="text-2xl mb-1">🎉</p>
+            <p class="font-heading font-bold text-sm text-forest-800">All campus tasks completed!</p>
+            <p class="text-xs text-forest-700 mt-1">Great job! New student orders appear here automatically.</p>
+          </div>
+        `;
+      } else {
+        tasksContainer.innerHTML = crewState.availableTasks.map(task => `
+          <div class="p-4 rounded-2xl bg-cream-100 border border-cream-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-xs font-extrabold text-forest-800 bg-white px-2 py-0.5 rounded-lg border border-cream-300">Order #${task.id}</span>
+                <span class="text-xs font-bold text-sehati-600">+${formatIDR(task.fee)} Fee</span>
+              </div>
+              <p class="text-xs font-semibold text-forest-800">${task.items}</p>
+              <p class="text-[11px] text-forest-700">📍 ${task.destination}</p>
+            </div>
+            <div class="shrink-0">
+              ${
+                task.status === 'available'
+                  ? `<button onclick="acceptDeliveryTask('${task.id}')" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-forest-800 hover:bg-forest-700 text-white text-xs font-heading font-bold transition">
+                      Accept Task
+                    </button>`
+                  : `<button onclick="completeDeliveryTask('${task.id}')" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-sehati-500 hover:bg-sehati-600 text-white text-xs font-heading font-bold shadow-sm transition">
+                      ✓ Mark Delivered
+                    </button>`
+              }
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // History Table
+      const tbody = document.getElementById('crewHistoryTableBody');
+      tbody.innerHTML = crewState.history.map(row => `
+        <tr>
+          <td class="py-3 pr-3 font-mono font-bold text-xs text-forest-800">
+            ${row.code}
+            <span class="block font-sans font-normal text-[10px] text-forest-700">${row.type}</span>
+          </td>
+          <td class="py-3 px-3 text-xs text-forest-700">${row.detail}</td>
+          <td class="py-3 pl-3 text-right font-heading font-bold text-xs text-green-700">+${formatIDR(row.amount)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function acceptDeliveryTask(taskId) {
+      const task = crewState.availableTasks.find(t => t.id === taskId);
+      if (!task) return;
+      task.status = 'accepted';
+      renderDashboard();
+      showToast(`Accepted Order #${task.id}! Pick up at Toko Sehati kitchen.`);
+    }
+
+    function completeDeliveryTask(taskId) {
+      const idx = crewState.availableTasks.findIndex(t => t.id === taskId);
+      if (idx === -1) return;
+      const [completed] = crewState.availableTasks.splice(idx, 1);
+
+      crewState.completedOrders += 1;
+      crewState.deliveryEarnings += completed.fee;
+      crewState.history.unshift({
+        code: `#${completed.id}`,
+        detail: `Delivered to ${completed.destination}`,
+        amount: completed.fee,
+        type: 'Delivery'
+      });
+
+      renderDashboard();
+      showToast(`Order #${completed.id} delivered! +${formatIDR(completed.fee)} added to your earnings.`);
+    }
+
+    // =========================================================================
+    // 7. INITIALIZE APP ON LOAD
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCategories();
+      renderMenu();
+      renderCartUI();
+      renderDashboard();
+    });
+  </script>
+</body>
+</html>
